@@ -96,6 +96,9 @@ jobs:
       - name: 공공 GitLab 용 사이트 묶음 만들기 (site.tar.gz — GitLab 실행기에 Node.js 가 없어도 받아 쓸 수 있게)
         run: npm run pack-site
 
+      - name: 오프라인 시연 키트 만들기 (offline-demo.zip — 인터넷 없는 발표장에서 START_DEMO.bat 으로 실행)
+        run: npm run pack-offline
+
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
@@ -125,4 +128,5 @@ jobs:
           done
           grep -q '<div id="root">' index.html
           curl -fsSI "${URL}site.tar.gz" | grep -i '^content-length'
+          curl -fsSI "${URL}offline-demo.zip" | grep -i '^content-length'
           python3 -c "import json; m=json.load(open('meta.json')); print('meta:', m['schema'], m['counts'], m['api']['status'])"

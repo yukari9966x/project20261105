@@ -18,7 +18,8 @@
     "test:engine": "python3 -m unittest discover -s engine/tests -t engine",
     "test:e2e": "node tests/e2e/run-e2e.mjs",
     "check:vulns": "tsx scripts/check-vulns.ts",
-    "pack-site": "tsx scripts/pack-site.ts"
+    "pack-site": "tsx scripts/pack-site.ts",
+    "pack-offline": "tsx scripts/pack-offline.ts"
   },
   "dependencies": {
     "minisearch": "7.2.0",

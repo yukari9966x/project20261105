@@ -100,7 +100,7 @@ npm run preview
 
 | 명령 | 내용 |
 |---|---|
-| `npm test` | 단위 테스트 87건 — 한글 토크나이저·조사 처리, 의도 분류, 실제 데이터로 KS·KC·리콜 검색, 키 없음 답변, CSV·정규화, 모의 제품안전 API 수집(키 없음·성공·인증 오류 시 직전 스냅샷), 모의 OpenAI 호환 서버(도구 호출·키 전송 범위·함수 호출 미지원 대체), requirements.txt 와 사이트 포함 패키지 버전 일치, GitLab 용 묶음의 상대 경로 검사, 내장 샘플 해시·줄바꿈 변환 검사, 수치 변경 집계 |
+| `npm test` | 단위 테스트 89건 — 한글 토크나이저·조사 처리, 의도 분류, 실제 데이터로 KS·KC·리콜 검색, 키 없음 답변, CSV·정규화, 모의 제품안전 API 수집(키 없음·성공·인증 오류 시 직전 스냅샷), 모의 OpenAI 호환 서버(도구 호출·키 전송 범위·함수 호출 미지원 대체), requirements.txt 와 사이트 포함 패키지 버전 일치, GitLab 용 묶음의 상대 경로 검사, 내장 샘플 해시·줄바꿈 변환 검사, 수치 변경 집계 |
 | `npm run test:engine` | 변경체크 엔진 25건 (원본 엔진의 단위·회귀 테스트 이식 + 파이프라인·연결부) — `pip install -r engine/requirements.txt` 필요 |
 | `node scripts/smoke-pyodide.mjs --unittest` | **실제 Pyodide**에서 엔진 설치·샘플 4쌍(TXT·HWPX·PDF·DOCX) 대조·XLSX/DOCX 생성 + 엔진 테스트 25건 |
 | `npm run test:e2e` | Playwright 브라우저 종단 점검 13단계 (질문창·KC·KS·변경체크·내려받기·휴대폰 폭·콘솔 오류·외부 요청 없음). `SITE_DIR=폴더 SITE_PATH=/project20261105/` 로 GitLab 처럼 풀어 놓은 사이트를 하위 경로에서 점검 |
@@ -118,6 +118,15 @@ npm run preview
 3. 워크플로([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml))가 수집 → 빌드 → 테스트 → Pages 배포 → 배포 확인(`meta.json`)까지 합니다.
 
 공개 저장소의 예약 실행은 60일간 활동이 없으면 자동 중지됩니다(Actions 탭에서 다시 켜기).
+
+### 오프라인 시연 (인터넷 없는 발표장)
+
+[`offline-demo.zip`](https://yukari9966x.github.io/project20261105/offline-demo.zip)(16MB, 매 배포 때 새로 만듦)을 노트북에 풀고 **`START_DEMO.bat`** 을 더블클릭하면, 설치·인터넷 없이 이 노트북 안(127.0.0.1)에서 슈퍼앱이 열립니다.
+
+- Node.js 가 있으면 `tools/serve.mjs`, 없으면 Windows 기본 PowerShell 로 `tools/serve.ps1` 을 띄웁니다(둘 다 내장 기능만 사용).
+- `index.html` 을 더블클릭(file://)하면 브라우저 보안 때문에 Web Worker·WASM·데이터를 못 읽으니 꼭 `START_DEMO.bat` 으로 엽니다.
+- 인터넷이 없으면 원문 링크와 외부 AI 는 열리지 않습니다. 키 없음 모드(기본)는 모두 동작합니다. 사용법·문제 해결은 zip 안 `README.txt`.
+- 직접 만들기: `npm run build && npm run pack-offline` → `dist/offline-demo.zip`
 
 ### 공공 GitLab Pages (이관)
 
@@ -208,7 +217,9 @@ npm run preview
 │  ├─ check-size.ts              # 총용량 100MB 넘으면 빌드 실패
 │  ├─ check-vulns.ts             # 의존성 취약점 검사(OSV) — 정부 GitLab 푸시 전에
 │  ├─ pack-site.ts               # 빌드 결과를 site.tar.gz 로 (GitLab 이 Node.js 없이 받아 씀)
+│  ├─ pack-offline.ts            # 오프라인 시연 키트 offline-demo.zip (발표장용)
 │  └─ smoke-pyodide.mjs          # 실제 Pyodide 에서 엔진 설치·실행 점검
+├─ offline/                      # 오프라인 시연 키트 실행 파일 (START_DEMO.bat · serve.mjs · serve.ps1 · README.txt)
 ├─ tests/e2e/run-e2e.mjs         # 브라우저 종단 점검
 ├─ .github/workflows/deploy.yml  # 예약 수집 + 빌드 + Pages 배포
 ├─ .gitlab-ci.yml                # 공공 GitLab 용 (받아 올리기 / 직접 빌드)
